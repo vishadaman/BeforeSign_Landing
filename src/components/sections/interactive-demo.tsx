@@ -78,44 +78,35 @@ export function InteractiveDemo() {
           </div>
 
           <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-2xl border border-border bg-paper p-6">
-              <div className="flex items-center gap-4">
-                <ScoreRing
-                  value={DEMO_DOC_OVERALL_SCORE}
-                  size={64}
-                  strokeWidth={5}
-                  label={<AnimatedCounter value={DEMO_DOC_OVERALL_SCORE} />}
-                />
-                <div>
-                  <p className="text-2xs font-semibold uppercase tracking-[0.08em] text-ink-tertiary">
-                    Document score
-                  </p>
-                  <p className="text-sm font-semibold text-ink">Moderate risk</p>
+            <div className="flex items-center gap-4 px-1">
+              <ScoreRing
+                value={DEMO_DOC_OVERALL_SCORE}
+                size={52}
+                strokeWidth={4}
+                label={<AnimatedCounter value={DEMO_DOC_OVERALL_SCORE} />}
+              />
+              <div className="flex-1">
+                <p className="text-2xs font-semibold uppercase tracking-[0.08em] text-ink-tertiary">
+                  Document score · Moderate risk
+                </p>
+                <div className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-border" aria-hidden>
+                  <div
+                    className="bg-risk-high"
+                    style={{ width: `${(counts.high / ALL_CLAUSES.length) * 100}%` }}
+                  />
+                  <div
+                    className="bg-risk-medium"
+                    style={{ width: `${(counts.medium / ALL_CLAUSES.length) * 100}%` }}
+                  />
+                  <div
+                    className="bg-risk-low"
+                    style={{ width: `${(counts.low / ALL_CLAUSES.length) * 100}%` }}
+                  />
                 </div>
-              </div>
-
-              <div className="mt-6 flex h-2 overflow-hidden rounded-full bg-surface" aria-hidden>
-                <div
-                  className="bg-risk-high"
-                  style={{ width: `${(counts.high / ALL_CLAUSES.length) * 100}%` }}
-                />
-                <div
-                  className="bg-risk-medium"
-                  style={{ width: `${(counts.medium / ALL_CLAUSES.length) * 100}%` }}
-                />
-                <div
-                  className="bg-risk-low"
-                  style={{ width: `${(counts.low / ALL_CLAUSES.length) * 100}%` }}
-                />
-              </div>
-              <div className="mt-3 flex items-center justify-between text-2xs text-ink-tertiary">
-                <span>{counts.high} high</span>
-                <span>{counts.medium} medium</span>
-                <span>{counts.low} low</span>
               </div>
             </div>
 
-            <div className="flex flex-1 flex-col gap-4 rounded-2xl border border-border bg-paper p-6">
+            <div className="flex flex-1 flex-col gap-4 rounded-2xl border border-border bg-paper p-6 shadow-sm">
               <div className="flex items-center gap-2 text-ink-tertiary">
                 <Sparkles className="h-4 w-4" strokeWidth={1.8} />
                 <span className="text-xs font-semibold uppercase tracking-[0.1em]">

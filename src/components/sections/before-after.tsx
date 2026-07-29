@@ -22,7 +22,7 @@ const JARGON_LINES = [
 
 function WithoutPanel() {
   return (
-    <div className="flex h-full flex-col gap-5 bg-surface p-6 sm:p-8">
+    <div className="flex h-full flex-col gap-6 bg-surface p-6 sm:p-8">
       <div className="flex items-center justify-between">
         <Badge variant="neutral" size="sm">
           <Clock className="h-3 w-3" strokeWidth={2} />
@@ -30,7 +30,7 @@ function WithoutPanel() {
         </Badge>
         <CircleHelp className="h-5 w-5 text-ink-tertiary" strokeWidth={1.6} />
       </div>
-      <div className="flex flex-1 flex-col gap-2 overflow-hidden">
+      <div className="flex flex-1 flex-col justify-center gap-2 overflow-hidden">
         {JARGON_LINES.map((line, i) => (
           <p
             key={i}
@@ -50,41 +50,31 @@ function WithoutPanel() {
 
 function WithPanel() {
   return (
-    <div className="flex h-full flex-col gap-5 bg-paper p-6 sm:p-8">
+    <div className="flex h-full flex-col gap-6 bg-paper p-6 sm:p-8">
       <div className="flex items-center justify-between">
         <Badge variant="accent" size="sm">
           <Clock className="h-3 w-3" strokeWidth={2} />
           ~6 minutes reading
         </Badge>
-        <ShieldCheck className="h-5 w-5 text-accent" strokeWidth={1.7} />
-      </div>
-
-      <div className="flex items-center gap-4 rounded-xl bg-surface p-4">
-        <ScoreRing value={DEMO_SCORE} size={48} strokeWidth={5} label={<span>{DEMO_SCORE}</span>} />
-        <div className="flex flex-col gap-0.5">
-          <span className="text-2xs font-medium uppercase tracking-[0.08em] text-ink-tertiary">
-            Confidence score
-          </span>
-          <span className="text-sm font-semibold text-ink">Needs negotiation</span>
+        <div className="flex items-center gap-2">
+          <ScoreRing value={DEMO_SCORE} size={28} strokeWidth={3} />
+          <span className="text-xs font-semibold text-ink">{DEMO_SCORE} · Needs negotiation</span>
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-2.5">
+      <div className="flex flex-1 flex-col justify-center gap-3">
         <span className="text-2xs font-semibold uppercase tracking-[0.1em] text-ink-tertiary">
           Flagged for you
         </span>
-        <div className="flex items-center gap-2.5 rounded-lg bg-risk-high-bg p-3">
+        <div className="flex items-center gap-2.5 rounded-lg bg-risk-high-bg p-3.5">
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-risk-high" />
           <span className="text-xs font-medium text-ink">Auto-renewal trap — Section 4</span>
-        </div>
-        <div className="flex items-center gap-2.5 rounded-lg bg-risk-medium-bg p-3">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-risk-medium" />
-          <span className="text-xs font-medium text-ink">Tight payment window — Section 7</span>
         </div>
       </div>
 
       <Badge variant="low" size="md" className="w-fit">
-        Status: know before you sign
+        <ShieldCheck className="h-3 w-3" strokeWidth={2} />
+        Know before you sign
       </Badge>
     </div>
   );

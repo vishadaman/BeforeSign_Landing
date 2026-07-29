@@ -52,50 +52,64 @@ export function Features() {
         />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
-          {FEATURES.map((feature, index) => (
-            <motion.div
-              key={feature.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewportOnce}
-              transition={{
-                duration: 0.45,
-                ease: [0.16, 1, 0.3, 1],
-                delay: (index % 3) * 0.08,
-              }}
-              whileHover={{ y: -3 }}
-              onPointerMove={handleSpotlight}
-              className={cn(
-                "group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-paper p-7 transition-[border-color,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-out)] hover:border-border-strong hover:shadow-md",
-                SPAN_CLASSES[feature.span],
-              )}
-            >
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-[var(--duration-slow)] ease-[var(--ease-out)] group-hover:opacity-100"
-                style={{
-                  background:
-                    "radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--color-accent-subtle), transparent 70%)",
+          {FEATURES.map((feature, index) => {
+            const isHero = feature.span === 4;
+            return (
+              <motion.div
+                key={feature.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={viewportOnce}
+                transition={{
+                  duration: 0.45,
+                  ease: [0.16, 1, 0.3, 1],
+                  delay: (index % 3) * 0.08,
                 }}
-              />
-              <div className="relative flex items-center justify-between gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-subtle text-accent transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:scale-105">
-                  <feature.icon className="h-5 w-5" strokeWidth={1.7} />
-                </span>
-              </div>
-              <div className="relative flex flex-col gap-1.5">
-                <h3 className="text-base font-semibold text-ink">{feature.title}</h3>
-                <p className="text-sm leading-relaxed text-ink-secondary">
-                  {feature.description}
-                </p>
-              </div>
-              {feature.visual ? (
-                <div className="relative mt-auto pt-2">
-                  <FeatureVisual visual={feature.visual} />
+                whileHover={{ y: -3 }}
+                onPointerMove={handleSpotlight}
+                className={cn(
+                  "group relative flex flex-col gap-4 overflow-hidden rounded-2xl p-7 transition-[border-color,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-out)] hover:shadow-md",
+                  isHero
+                    ? "border border-accent/20 bg-accent-subtle hover:border-accent/30"
+                    : "border border-border bg-paper hover:border-border-strong",
+                  SPAN_CLASSES[feature.span],
+                )}
+              >
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-[var(--duration-slow)] ease-[var(--ease-out)] group-hover:opacity-100"
+                  style={{
+                    background: isHero
+                      ? "radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 70%)"
+                      : "radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--color-accent-subtle), transparent 70%)",
+                  }}
+                />
+                <div className="relative flex items-center justify-between gap-3">
+                  <span
+                    className={cn(
+                      "flex items-center justify-center rounded-xl transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:scale-105",
+                      isHero ? "h-12 w-12 bg-accent text-accent-foreground" : "h-11 w-11 bg-accent-subtle text-accent",
+                    )}
+                  >
+                    <feature.icon className="h-5 w-5" strokeWidth={1.7} />
+                  </span>
                 </div>
-              ) : null}
-            </motion.div>
-          ))}
+                <div className="relative flex flex-col gap-1.5">
+                  <h3 className={cn("font-semibold text-ink", isHero ? "text-lg" : "text-base")}>
+                    {feature.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-ink-secondary">
+                    {feature.description}
+                  </p>
+                </div>
+                {feature.visual ? (
+                  <div className="relative mt-auto pt-2">
+                    <FeatureVisual visual={feature.visual} />
+                  </div>
+                ) : null}
+              </motion.div>
+            );
+          })}
         </div>
       </Container>
     </Section>

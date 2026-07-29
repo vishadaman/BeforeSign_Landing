@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Lock, EyeOff, ShieldCheck, Globe2, BrainCircuit, ServerCog } from "lucide-react";
+import { Lock, EyeOff, Globe2, BrainCircuit } from "lucide-react";
 
 export interface SecurityPoint {
   icon: LucideIcon;
@@ -7,6 +7,10 @@ export interface SecurityPoint {
   description: string;
 }
 
+/**
+ * Kept to the 4 claims that matter most — the two people ask about first
+ * (encryption, training) lead with more visual weight in the UI.
+ */
 export const SECURITY_POINTS: SecurityPoint[] = [
   {
     icon: Lock,
@@ -27,16 +31,6 @@ export const SECURITY_POINTS: SecurityPoint[] = [
     icon: Globe2,
     title: "GDPR-ready data handling",
     description: "Full data subject rights support, EU data residency options, and transparent processing records.",
-  },
-  {
-    icon: ServerCog,
-    title: "Regional processing",
-    description: "Choose where your data is processed to meet internal compliance or residency requirements.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Independently audited",
-    description: "Annual third-party penetration testing and continuous infrastructure monitoring.",
   },
 ];
 

@@ -12,7 +12,7 @@ export function LogoMark({ className }: LogoMarkProps) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden
-      className={cn(" text-accent", className)}
+      className={cn("h-full w-full shrink-0 text-accent", className)}
     >
       <path
         d="M30.9362 83.6182C33.344 73.818 38.6693 64.6338 46.841 57.486C57.4237 48.2291 73.5008 49.3007 82.7521 59.8771C92.0032 70.4533 90.9257 86.5299 80.343 95.7867"
@@ -61,7 +61,7 @@ export function Logo({
 }: LogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-1.5", className)}>
-      <div style={{ width: '52px', height: '52px' }} className="flex items-center justify-center">
+      <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center overflow-hidden">
         <LogoMark className={markClassName} />
       </div>
       {showWordmark ? (
