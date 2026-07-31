@@ -238,7 +238,7 @@ export function SolutionVisualPanel({ activeIndex }: { activeIndex: number }) {
   const ActiveVisual = VISUALS[activeIndex] ?? VISUALS[0];
 
   return (
-    <div className="relative h-[380px] sm:h-[320px]">
+    <div className="relative min-h-[320px] h-full self-stretch">
       <AnimatePresence mode="wait">
         <motion.div
           key={activeIndex}
