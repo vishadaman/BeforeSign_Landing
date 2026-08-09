@@ -29,7 +29,7 @@ function PipelineHeader() {
         <span aria-hidden className="h-1 w-1 rounded-full" style={{ backgroundColor: ACCENT_ON_DARK }} />
         How BeforeSign thinks
       </span>
-      <h2 className="text-balance text-2xl font-semibold leading-[1.15] tracking-[-0.02em] text-paper md:text-3xl">
+      <h2 className="text-balance text-2xl font-semibold leading-[1.15] tracking-[-0.02em] text-inverse-foreground md:text-3xl">
         Not a chatbot wrapper. A real pipeline.
       </h2>
       <p className="text-balance text-base leading-relaxed text-white/60">
@@ -83,7 +83,7 @@ function StageNodes({
                   ? "border-transparent"
                   : isPast
                     ? "border-white/30 bg-white/5 text-white/50"
-                    : "border-white/10 bg-ink text-white/25",
+                    : "border-white/10 bg-inverse text-white/25",
               )}
               style={
                 isActive || !interactive
@@ -97,7 +97,7 @@ function StageNodes({
               <span
                 className={cn(
                   "text-sm font-medium transition-colors duration-300",
-                  isActive || !interactive ? "text-paper" : isPast ? "text-white/60" : "text-white/30",
+                  isActive || !interactive ? "text-inverse-foreground" : isPast ? "text-white/60" : "text-white/30",
                 )}
               >
                 {stage.title}
@@ -118,7 +118,7 @@ function StaticPipeline() {
     <section
       id="how-beforesign-thinks"
       aria-label="How BeforeSign thinks — AI pipeline"
-      className="relative bg-ink py-24 md:py-32"
+      className="relative bg-inverse py-24 md:py-32"
     >
       <Container className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-20">
         <RevealItem variants={fadeUp} as="div">
@@ -157,7 +157,7 @@ function ScrollDrivenPipeline() {
       ref={sectionRef}
       id="how-beforesign-thinks"
       aria-label="How BeforeSign thinks — AI pipeline"
-      className="relative bg-ink"
+      className="relative bg-inverse"
       style={{ height: `${PIPELINE_STAGES.length * VH_PER_STAGE}vh` }}
     >
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden py-20">
@@ -173,7 +173,7 @@ function ScrollDrivenPipeline() {
                 transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                 className="max-w-md text-sm leading-relaxed text-white/50"
               >
-                <span className="font-semibold text-paper">{activeStage.title}.</span>{" "}
+                <span className="font-semibold text-inverse-foreground">{activeStage.title}.</span>{" "}
                 {activeStage.description}
               </motion.p>
             </AnimatePresence>
