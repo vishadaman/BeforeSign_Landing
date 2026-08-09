@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { EarlyAccessProvider } from "@/components/early-access/context";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -71,7 +72,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
+  ],
 };
 
 export default function RootLayout({
@@ -83,10 +87,13 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
       className={`${plusJakarta.variable} antialiased`}
     >
       <body className="min-h-screen bg-paper font-sans text-ink selection:bg-accent selection:text-accent-foreground">
-        <EarlyAccessProvider>{children}</EarlyAccessProvider>
+        <ThemeProvider>
+          <EarlyAccessProvider>{children}</EarlyAccessProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
