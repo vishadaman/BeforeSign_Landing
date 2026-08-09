@@ -16,6 +16,8 @@
   --color-surface-raised: #f5f5f4;
   --color-border: #ececec; /* hairline borders */
   --color-border-strong: #e0e0e0;
+  --color-inverse: #111111;
+  --color-inverse-foreground: #ffffff;
 
   /* ---- Color: accent (single accent, used only for actions/emphasis) ----
      Matches the official BeforeSign brand mark (#0039DC). */
@@ -118,6 +120,8 @@
   --color-surface-raised: var(--color-surface-raised);
   --color-border: var(--color-border);
   --color-border-strong: var(--color-border-strong);
+  --color-inverse: var(--color-inverse);
+  --color-inverse-foreground: var(--color-inverse-foreground);
 
   --color-accent: var(--color-accent);
   --color-accent-hover: var(--color-accent-hover);
