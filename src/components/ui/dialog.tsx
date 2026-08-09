@@ -31,7 +31,7 @@ const DialogOverlay = React.forwardRef<
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-      className={cn("fixed inset-0 z-[100] bg-ink/40 backdrop-blur-sm", className)}
+      className={cn("fixed inset-0 z-[100] bg-inverse/40 backdrop-blur-sm", className)}
     />
   </DialogPrimitive.Overlay>
 ));

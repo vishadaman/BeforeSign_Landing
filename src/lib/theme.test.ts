@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cycleTheme } from "./theme.ts";
+import { cycleTheme } from "./theme";
 
 test("cycleTheme advances light → dark → system → light", () => {
   assert.equal(cycleTheme("light"), "dark");
