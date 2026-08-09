@@ -16,7 +16,7 @@ export const buttonVariants = cva(
         accent:
           "bg-accent text-accent-foreground hover:bg-accent-hover active:bg-accent-active",
         secondary:
-          "bg-surface text-ink border border-border-strong hover:border-ink hover:bg-white",
+          "bg-surface text-ink border border-border-strong hover:border-ink hover:bg-paper",
         ghost: "text-ink hover:bg-surface",
         link: "text-ink underline-offset-4 hover:text-accent p-0 h-auto rounded-none",
       },
